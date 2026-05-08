@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus TV - Video Hosting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">NEXUS.TV</div>
+  <div id="userPanel"></div>
+</header>
+
+<div class="container">
+  <div class="box" id="authBox">
+    <h2>Вход в систему</h2>
+    <input type="text" id="login" placeholder="Логин">
+    <input type="password" id="password" placeholder="Пароль">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+      <button class="secondary" onclick="loginUser()">Войти</button>
+      <button class="primary" onclick="register()">Регистрация</button>
+    </div>
+  </div>
+
+  <div class="box hidden" id="adminPanel">
+    <h2>Управление пользователями</h2>
+    <div style="display: flex; gap: 10px;">
+      <input type="text" id="adminSearchUser" placeholder="Логин пользователя" style="margin-bottom: 0;">
+      <button class="primary" onclick="loadUserVideos(document.getElementById('adminSearchUser').value)">Найти</button>
+      <button class="secondary" onclick="resetAdminFilter()">Сброс</button>
+    </div>
+  </div>
+
+  <div class="box hidden" id="uploadBox">
+    <h2>Загрузить видео</h2>
+    <input type="text" id="videoTitle" placeholder="Название видео">
+    <input type="file" id="videoFile" accept="video/*">
+    <button class="primary" style="width: 100%;" onclick="uploadVideo()">Опубликовать</button>
+  </div>
+
+  <div class="videos" id="videosContainer"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
